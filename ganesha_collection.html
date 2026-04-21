@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Ganesha Collection</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0f0f0f;
+      --card: #1a1a1a;
+      --accent: #c9a96e;
+      --text: #f5f0e8;
+      --muted: #a0a0a0;
+      --subtle: #555;
+      --border: #222;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    .font-heading { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes shimmer {
+      0%   { background-position: -200% center; }
+      100% { background-position:  200% center; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-10px); }
+    }
+
+    .anim-fade-up  { animation: fadeUp 0.9s cubic-bezier(.22,.61,.36,1) forwards; opacity: 0; }
+    .anim-fade-in  { animation: fadeIn 1.4s ease forwards; opacity: 0; }
+    .anim-delay-1  { animation-delay: 0.15s; }
+    .anim-delay-2  { animation-delay: 0.32s; }
+    .anim-delay-3  { animation-delay: 0.50s; }
+    .anim-delay-4  { animation-delay: 0.68s; }
+
+    /* ── Navbar ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 40px;
+      background: rgba(15,15,15,0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(201,169,110,0.08);
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .nav-brand span.om { font-size: 28px; animation: float 4s ease-in-out infinite; display:inline-block; }
+    .nav-brand .brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .nav-links { display: flex; gap: 36px; }
+    .nav-links a {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── Hero ── */
+    header {
+      position: relative;
+      text-align: center;
+      padding: 120px 24px 100px;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(201,169,110,0.14) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* decorative lines */
+    header::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 1px;
+      height: 80px;
+      background: linear-gradient(to bottom, transparent, var(--accent));
+      opacity: 0.4;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.68rem;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 22px;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--text);
+      margin-bottom: 22px;
+      background: linear-gradient(135deg, #f5f0e8 30%, #c9a96e 60%, #f5f0e8 90%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeUp 0.9s ease forwards, shimmer 4s linear infinite;
+      animation-delay: 0.15s;
+      opacity: 0;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--muted);
+      font-weight: 300;
+      max-width: 420px;
+      margin: 0 auto 44px;
+      line-height: 1.7;
+    }
+
+    .btn-outline {
+      display: inline-block;
+      padding: 13px 38px;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      text-decoration: none;
+      transition: background 0.35s, color 0.35s, box-shadow 0.35s;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-outline::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s ease;
+      z-index: 0;
+    }
+    .btn-outline:hover::before { transform: scaleX(1); }
+    .btn-outline:hover { color: #0f0f0f; box-shadow: 0 0 30px rgba(201,169,110,0.3); }
+    .btn-outline span { position: relative; z-index: 1; }
+
+    /* ── Divider ── */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      justify-content: center;
+      padding: 40px 0 0;
+    }
+    .section-divider .line {
+      width: 80px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--accent));
+    }
+    .section-divider .line:last-child {
+      background: linear-gradient(to left, transparent, var(--accent));
+    }
+    .section-divider .om { color: var(--accent); font-size: 1.2rem; }
+
+    /* ── Collection Section ── */
+    .collection-section {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 40px 32px 100px;
+    }
+
+    .section-eyebrow {
+      text-align: center;
+      font-size: 0.65rem;
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 700;
+      text-align: center;
+      color: var(--text);
+      margin-bottom: 64px;
+    }
+
+    /* ── Product Grid ── */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    @media (max-width: 900px) { .product-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 580px) {
+      .product-grid { grid-template-columns: 1fr; }
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      .collection-section { padding: 20px 16px 80px; }
+    }
+
+    .product-card {
+      background: var(--card);
+      border-radius: 18px;
+      overflow: hidden;
+      text-decoration: none;
+      display: block;
+      border: 1px solid rgba(255,255,255,0.04);
+      transition: transform 0.45s cubic-bezier(.25,.46,.45,.94), box-shadow 0.45s ease, border-color 0.3s;
+    }
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 28px 70px rgba(0,0,0,0.35), 0 0 0 1px rgba(201,169,110,0.15);
+      border-color: rgba(201,169,110,0.2);
+    }
+
+    .card-image {
+      aspect-ratio: 3/4;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-image-inner {
+      text-align: center;
+      padding: 20px;
+      z-index: 1;
+      position: relative;
+    }
+    .card-image-inner .emoji { font-size: 72px; display: block; margin-bottom: 12px; }
+    .card-image-inner .view-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--accent);
+      opacity: 0.8;
+    }
+
+    /* card image overlay gradient */
+    .card-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    /* shop now button */
+    .shop-btn {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      padding: 13px;
+      text-align: center;
+      border-radius: 10px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      background: var(--accent);
+      color: #0f0f0f;
+      z-index: 2;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .product-card:hover .shop-btn {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card-body { padding: 20px 22px 24px; }
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+    .card-badge {
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--subtle);
+    }
+
+    /* card background gradients */
+    .grad-1 { background: linear-gradient(145deg, #2a2520 0%, #1a1512 100%); }
+    .grad-2 { background: linear-gradient(145deg, #1f2520 0%, #121a15 100%); }
+    .grad-3 { background: linear-gradient(145deg, #25202a 0%, #1a1220 100%); }
+
+    /* ── About Section ── */
+    .about-section {
+      padding: 80px 32px 100px;
+      text-align: center;
+    }
+    .about-inner {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .about-icon { font-size: 48px; display: block; margin-bottom: 28px; }
+    .about-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 22px;
+    }
+    .about-text {
+      font-size: 1rem;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.85;
+    }
+
+    /* decorative accent line above about */
+    .about-section::before {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 1px;
+      background: var(--accent);
+      margin: 0 auto 60px;
+      opacity: 0.5;
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 48px 32px;
+      text-align: center;
+    }
+    .footer-om { font-size: 28px; display:block; margin-bottom: 16px; }
+    .footer-copy {
+      font-size: 0.62rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--subtle);
+      margin-bottom: 10px;
+    }
+    .footer-note {
+      font-size: 0.72rem;
+      color: #444;
+      margin-top: 8px;
+      line-height: 1.7;
+    }
+
+    /* ── Scroll reveal (JS fallback polyfill via class toggle) ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAVBAR ─── -->
+  <nav>
+    <div class="nav-brand">
+      <span class="om">🕉️</span>
+      <span class="brand-name">The Ganesha Collection</span>
+    </div>
+    <div class="nav-links">
+      <a href="#collection">Collection</a>
+      <a href="#about">About</a>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ─── -->
+  <header>
+    <p class="hero-eyebrow anim-fade-up">Curated Fashion</p>
+    <h1 class="hero-title">The Ganesha Collection</h1>
+    <p class="hero-tagline anim-fade-up anim-delay-2">Curated Fashion for the Modern Soul</p>
+    <a href="#collection" class="btn-outline anim-fade-up anim-delay-3"><span>Shop Now</span></a>
+
+    <div class="section-divider anim-fade-up anim-delay-4">
+      <div class="line"></div>
+      <span class="om">🕉️</span>
+      <div class="line"></div>
+    </div>
+  </header>
+
+  <!-- ─── COLLECTION ─── -->
+  <section id="collection" class="collection-section">
+    <p class="section-eyebrow reveal">Hand-Picked</p>
+    <h2 class="font-heading section-title reveal">Our Collection</h2>
+
+    <div class="product-grid">
+
+      <!-- Product 1 -->
+      <a href="https://amzn.to/4u0uQKk" target="_blank" rel="noopener noreferrer" class="product-card reveal">
+        <div class="card-image grad-1">
+          <div class="card-image-inner">
+            <span class="emoji">👗</span>
+            <span class="view-label">View on Amazon</span>
+          </div>
+          <div class="shop-btn">Shop Now &nbsp;→</div>
+        </div>
+        <div class="card-body">
+          <p class="card-title">Premium Maroon Slim Fit Shirt</p>
+          <p class="card-badge">Trending Pick</p>
+        </div>
+      </a>
+
+      <!-- Product 2 -->
+      <a href="https://amzn.to/491TSk2" target="_blank" rel="noopener noreferrer" class="product-card reveal">
+        <div class="card-image grad-2">
+          <div class="card-image-inner">
+            <span class="emoji">👔</span>
+            <span class="view-label">View on Amazon</span>
+          </div>
+          <div class="shop-btn">Shop Now &nbsp;→</div>
+        </div>
+        <div class="card-body">
+          <p class="card-title">Classic Black Polo T-Shirt</p>
+          <p class="card-badge">Best Seller</p>
+        </div>
+      </a>
+
+      <!-- Product 3 -->
+      <a href="https://amzn.to/41HDcuj" target="_blank" rel="noopener noreferrer" class="product-card reveal">
+        <div class="card-image grad-3">
+          <div class="card-image-inner">
+            <span class="emoji">👜</span>
+            <span class="view-label">View on Amazon</span>
+          </div>
+          <div class="shop-btn">Shop Now &nbsp;→</div>
+        </div>
+        <div class="card-body">
+          <p class="card-title">Casual Beige Printed Henley</p>
+          <p class="card-badge">New Arrival</p>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ─── ABOUT ─── -->
+  <section id="about" class="about-section">
+    <div class="about-inner reveal">
+      <span class="about-icon">🙏</span>
+      <h2 class="font-heading about-title">Our Mission</h2>
+      <p class="about-text">
+        The Ganesha Collection curates a premier range of fashion items for men and women.
+        We aim to provide an enjoyable shopping experience by hand-picking the best trends
+        directly for you. Our mission is to inspire your perfect style through quality
+        affiliate partnerships.
+      </p>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <span class="footer-om">🕉️</span>
+    <p class="footer-copy">© 2025 The Ganesha Collection — All Rights Reserved</p>
+    <p class="footer-note">We value your privacy. This site uses affiliate links and does not collect personal data.</p>
+    <p class="footer-note">As an affiliate, we earn from qualifying purchases.</p>
+  </footer>
+
+  <!-- ─── SCROLL REVEAL SCRIPT ─── -->
+  <script>
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          // stagger cards inside grid
+          const delay = entry.target.closest('.product-grid')
+            ? Array.from(entry.target.parentElement.children).indexOf(entry.target) * 120
+            : 0;
+          setTimeout(() => entry.target.classList.add('visible'), delay);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
